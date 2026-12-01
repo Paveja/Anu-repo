@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { OperationSelector, type Operation } from './operation-selector';
 
 function formatNumber(value: number): string {
   return value.toLocaleString(undefined, { maximumSignificantDigits: 12 });
@@ -9,16 +10,19 @@ function formatNumber(value: number): string {
 export default function AdditionCalculator() {
   const [firstOperand, setFirstOperand] = useState('');
   const [secondOperand, setSecondOperand] = useState('');
-  const [sum, setSum] = useState<number | null>(null);
+  const [operation, setOperation] = useState<Operation>('addition');
+  const [result, setResult] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function handleOperandChange(operand: 'first' | 'second', value: string) {
-    if (operand === 'first') {
-      setFirstOperand(value);
-    } else {
-      setSecondOperand(value);
-    }
-    setSum(null);
+    (operand === 'first' ? setFirstOperand : setSecondOperand)(value);
+    setResult(null);
+    setError(null);
+  }
+
+  function handleOperationChange(nextOperation: Operation) {
+    setOperation(nextOperation);
+    setResult(null);
     setError(null);
   }
 
@@ -26,8 +30,8 @@ export default function AdditionCalculator() {
     event.preventDefault();
 
     if (firstOperand.trim() === '' || secondOperand.trim() === '') {
-      setError('Enter both numbers to calculate their sum.');
-      setSum(null);
+      setError('Enter both numbers to calculate a result.');
+      setResult(null);
       return;
     }
 
@@ -36,31 +40,34 @@ export default function AdditionCalculator() {
 
     if (!Number.isFinite(firstValue) || !Number.isFinite(secondValue)) {
       setError('Enter two valid, finite numbers.');
-      setSum(null);
+      setResult(null);
       return;
     }
 
-    const calculatedSum = firstValue + secondValue;
+    const calculatedResult =
+      operation === 'addition' ? firstValue + secondValue : firstValue - secondValue;
 
-    if (!Number.isFinite(calculatedSum)) {
-      setError('That sum is too large to calculate.');
-      setSum(null);
+    if (!Number.isFinite(calculatedResult)) {
+      setError('That result is too large to calculate.');
+      setResult(null);
       return;
     }
 
     setError(null);
-    setSum(calculatedSum);
+    setResult(calculatedResult);
   }
+
+  const operator = operation === 'addition' ? '+' : '−';
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12 sm:px-6">
       <section className="border-border bg-card text-card-foreground w-full max-w-xl rounded-[var(--radius-container)] border p-6 shadow-sm motion-safe:animate-[fade-up_240ms_ease-out_both] sm:p-8">
         <div className="mb-8">
           <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance">
-            Add two numbers
+            Add or subtract two numbers
           </h1>
           <p className="text-muted-foreground mt-2 text-base text-pretty">
-            Enter any two numbers to see their sum.
+            Choose an operation and enter two numbers to see the result.
           </p>
         </div>
 
@@ -68,6 +75,7 @@ export default function AdditionCalculator() {
           <p className="sr-only" id="operand-hint">
             Decimals and negative numbers are supported.
           </p>
+          <OperationSelector onChange={handleOperationChange} value={operation} />
           <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3 sm:gap-4">
             <div className="min-w-0 space-y-2">
               <label className="block text-base font-medium" htmlFor="first-operand">
@@ -87,7 +95,7 @@ export default function AdditionCalculator() {
               />
             </div>
             <span aria-hidden="true" className="font-heading text-muted-foreground pb-3 text-2xl">
-              +
+              {operator}
             </span>
             <div className="min-w-0 space-y-2">
               <label className="block text-base font-medium" htmlFor="second-operand">
@@ -112,7 +120,7 @@ export default function AdditionCalculator() {
             className="rounded-control bg-primary text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-card min-h-12 w-full px-5 text-base font-semibold transition-transform hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
             type="submit"
           >
-            Add numbers
+            Calculate result
           </button>
 
           {error ? (
@@ -121,15 +129,15 @@ export default function AdditionCalculator() {
             </p>
           ) : null}
 
-          {sum !== null ? (
+          {result !== null ? (
             <div aria-live="polite" className="rounded-control bg-muted p-4" role="status">
-              <p className="text-muted-foreground text-base font-medium">Your sum</p>
+              <p className="text-muted-foreground text-base font-medium">Result</p>
               <p className="font-heading text-foreground mt-1 text-3xl font-semibold tracking-tight break-words">
-                {formatNumber(sum)}
+                {formatNumber(result)}
               </p>
               <p className="text-muted-foreground mt-2 text-base break-words">
-                {formatNumber(Number(firstOperand))} + {formatNumber(Number(secondOperand))} ={' '}
-                {formatNumber(sum)}
+                {formatNumber(Number(firstOperand))} {operator}{' '}
+                {formatNumber(Number(secondOperand))} = {formatNumber(result)}
               </p>
             </div>
           ) : null}
