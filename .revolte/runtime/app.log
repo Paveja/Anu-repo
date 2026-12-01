@@ -1,0 +1,55 @@
+
+> addition-app@0.1.0 dev
+> next dev --turbopack --hostname 0.0.0.0 --port 4173
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:4173
+- Network:       http://0.0.0.0:4173
+✓ Ready in 252ms
+✓ Running next.config.ts took 21ms
+
+ GET / 200 in 249ms (next.js: 138ms, application-code: 111ms)
+ GET / 200 in 29ms (next.js: 1.1ms, application-code: 27ms)
+ GET / 200 in 25ms (next.js: 1.7ms, application-code: 23ms)
+ GET / 200 in 29ms (next.js: 1.9ms, application-code: 27ms)
+ GET / 200 in 27ms (next.js: 1.0ms, application-code: 26ms)
+ GET / 200 in 27ms (next.js: 0.8ms, application-code: 27ms)
+ GET / 200 in 25ms (next.js: 1.1ms, application-code: 24ms)
+ GET / 200 in 24ms (next.js: 1.0ms, application-code: 23ms)
+ GET / 200 in 25ms (next.js: 1.1ms, application-code: 24ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <LoadingBoundaryProvider loading={[...]}>
+                      <SegmentViewNode type="layout" pagePath="layout.tsx">
+                        <SegmentTrieNode>
+                        <link>
+                        <script>
+                        <RootLayout>
+                          <html
+                            lang="en"
+                            className="inter_7b064e0d-module__MOT0tq__variable min-h-full antialiased"
+-                           data-scribe-recorder-ready="true"
+                          >
+                  ...
+ 
