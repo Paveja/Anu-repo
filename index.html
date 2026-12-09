@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf4ff">
+    <title>Add Two — Simple Addition</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="calculator" aria-labelledby="page-title">
+      <div class="app-mark" aria-hidden="true">+</div>
+      <p class="eyebrow">A little math, made simple</p>
+      <h1 id="page-title">Add two numbers</h1>
+      <p class="intro">Enter your numbers below to find their sum.</p>
+
+      <form id="addition-form">
+        <div class="fields">
+          <div class="field">
+            <label for="first-number">First number</label>
+            <input id="first-number" name="firstNumber" type="number" step="any" inputmode="decimal" placeholder="e.g. 12" required>
+          </div>
+          <span class="operator" aria-hidden="true">+</span>
+          <div class="field">
+            <label for="second-number">Second number</label>
+            <input id="second-number" name="secondNumber" type="number" step="any" inputmode="decimal" placeholder="e.g. 8" required>
+          </div>
+        </div>
+
+        <button type="submit">Add numbers <span aria-hidden="true">→</span></button>
+      </form>
+
+      <section class="answer" aria-labelledby="answer-label">
+        <p id="answer-label" class="answer-label">Your sum</p>
+        <output id="result" class="result" aria-live="polite">—</output>
+      </section>
+    </main>
+    <script type="module" src="./src/main.mjs"></script>
+  </body>
+</html>
