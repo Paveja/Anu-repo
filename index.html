@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f3eb">
+    <meta name="description" content="A cheerful, local pass-and-play game of Snakes and Ladders for two to four players.">
+    <title>Snakes &amp; Ladders — Play together</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Snakes and Ladders home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>Little Game Club</span>
+        </a>
+        <span class="header-note"><span class="online-dot" aria-hidden="true"></span> Same room, same screen</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">THE CLASSIC, TOGETHER</p>
+          <h1 id="page-title">Snakes <span class="ampersand">&amp;</span> Ladders</h1>
+          <p class="intro-copy">A little luck, a few ladders, and the occasional slippery surprise.</p>
+        </div>
+        <div class="rule-pill"><span aria-hidden="true">↗</span> Race to square 100</div>
+      </section>
+
+      <main class="game-layout">
+        <section class="board-card" aria-labelledby="board-heading">
+          <div class="board-heading-row">
+            <div>
+              <p class="section-kicker">THE BOARD</p>
+              <h2 id="board-heading">One hundred little steps</h2>
+            </div>
+            <span class="board-stamp">1 <span aria-hidden="true">→</span> 100</span>
+          </div>
+
+          <ol id="board" class="board" aria-label="Snakes and Ladders game board, squares 1 to 100"></ol>
+
+          <div class="board-legend" aria-label="Board key">
+            <span><i class="legend-symbol legend-ladder" aria-hidden="true">↗</i> Ladder: climb up</span>
+            <span><i class="legend-symbol legend-snake" aria-hidden="true">↘</i> Snake: slide down</span>
+            <span><i class="legend-symbol legend-player" aria-hidden="true"></i> Player piece</span>
+          </div>
+          <p class="board-footnote">Start just before square 1. Land exactly on 100 to win.</p>
+        </section>
+
+        <aside class="play-card" aria-label="Game setup and controls">
+          <div id="setup-view">
+            <div class="card-heading">
+              <span class="step-badge">01</span>
+              <div>
+                <p class="section-kicker">FIRST THINGS FIRST</p>
+                <h2>Make a little room</h2>
+              </div>
+            </div>
+            <p class="card-intro">Pick your players, then pass the dice around. No account, no fuss.</p>
+
+            <form id="setup-form" class="setup-form">
+              <label class="field-label" for="player-count">Number of players</label>
+              <select id="player-count" name="player-count">
+                <option value="2">2 players</option>
+                <option value="3">3 players</option>
+                <option value="4">4 players</option>
+              </select>
+              <div id="player-name-fields" class="name-fields"></div>
+              <button class="button button-primary" type="submit">
+                Start the game <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+            <p class="tiny-note"><span aria-hidden="true">✦</span> A good game is better together.</p>
+          </div>
+
+          <div id="play-view" hidden>
+            <div class="card-heading">
+              <span class="step-badge step-badge-live" aria-hidden="true">✦</span>
+              <div>
+                <p class="section-kicker">YOUR TURN</p>
+                <h2 id="turn-heading">Ready?</h2>
+              </div>
+            </div>
+
+            <div class="dice-card">
+              <div class="dice-face" aria-hidden="true"><span id="dice-value">—</span></div>
+              <p id="dice-caption">Tap the button to roll</p>
+            </div>
+            <button id="roll-button" class="button button-primary roll-button" type="button">
+              Roll the dice <span aria-hidden="true">⚄</span>
+            </button>
+
+            <p id="turn-message" class="turn-message" role="status" aria-live="polite" aria-atomic="true">Set up your players to begin.</p>
+
+            <div class="players-heading">
+              <h3>At the table</h3>
+              <span id="turn-count" class="turn-count">0 turns</span>
+            </div>
+            <ul id="player-list" class="player-list" aria-label="Players"></ul>
+            <button id="new-game-button" class="button button-secondary" type="button">Start a new game</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Good things happen between 1 and 100.</span>
+        <span>Classic rules <i aria-hidden="true">·</i> Local play <i aria-hidden="true">·</i> All luck</span>
+      </footer>
+    </div>
+  </body>
+</html>
