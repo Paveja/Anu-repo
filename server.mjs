@@ -10,6 +10,7 @@ const files = new Map([
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.mjs', ['app.mjs', 'text/javascript; charset=utf-8']],
   ['/task-store.mjs', ['task-store.mjs', 'text/javascript; charset=utf-8']],
+  ['/theme.mjs', ['theme.mjs', 'text/javascript; charset=utf-8']],
 ]);
 
 const server = createServer((request, response) => {

@@ -1,6 +1,9 @@
 import { createTaskStore } from './task-store.mjs';
+import { createThemeController } from './theme.mjs';
 
 const store = createTaskStore(window.localStorage);
+const themeToggle = document.querySelector('#theme-toggle');
+const theme = createThemeController(document.documentElement, themeToggle, window.localStorage);
 const form = document.querySelector('#task-form');
 const input = document.querySelector('#task-input');
 const list = document.querySelector('#task-list');
@@ -20,6 +23,8 @@ document.querySelector('#today-date').textContent = new Intl.DateTimeFormat(unde
   month: 'long',
   day: 'numeric',
 }).format(new Date());
+
+themeToggle.addEventListener('click', theme.toggle);
 
 function createEmptyState(filter) {
   const messages = {
