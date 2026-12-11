@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ed" />
+    <meta name="description" content="Meet your next laptop. Thoughtfully selected machines for big ideas, focused work, and play." />
+    <title>Form — Find your next favorite laptop</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Form home">form<span>.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#catalog">Laptops</a>
+        <a href="#why-form">Why Form</a>
+        <a href="#footer">Our story</a>
+      </nav>
+      <button class="bag-button" type="button" aria-label="Shopping bag, 0 items">
+        Bag <span class="bag-count" aria-live="polite">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A better kind of computer store</p>
+          <h1 id="hero-title">Good things<br />start <em>with a</em><br /><span>great laptop.</span></h1>
+          <p class="hero-description">A little more considered. A lot more capable. Find the laptop that feels like it was made for you.</p>
+          <a class="button button-dark" href="#catalog">Find your match <span aria-hidden="true">↘</span></a>
+          <div class="hero-note"><span aria-hidden="true">✳</span> Only the good stuff. Always.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-sticker">MADE<br />TO MOVE</div>
+          <div class="hero-laptop">
+            <div class="hero-screen">
+              <div class="screen-sun"></div>
+              <div class="screen-wave wave-a"></div>
+              <div class="screen-wave wave-b"></div>
+              <div class="screen-mark">f.</div>
+            </div>
+            <div class="hero-base"><span></span></div>
+          </div>
+          <div class="art-caption"><span>FORM 01</span><span>THINK DIFFERENTLY.</span></div>
+        </div>
+      </section>
+
+      <section class="value-strip" id="why-form" aria-label="The Form difference">
+        <p><span class="value-icon">01</span> Picks with purpose</p>
+        <p><span class="value-icon">02</span> No spec-sheet spirals</p>
+        <p><span class="value-icon">03</span> Ready for real life</p>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">Your next chapter starts here</p>
+            <h2 id="catalog-title">Find your <em>Form.</em></h2>
+          </div>
+          <p class="catalog-intro">Different days call for different machines. Start with what you love doing.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <div class="filter-list" role="group" aria-label="Filter laptops by use">
+            <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">All laptops</button>
+            <button class="filter-button" type="button" data-category="work" aria-pressed="false">Work &amp; study</button>
+            <button class="filter-button" type="button" data-category="creative" aria-pressed="false">Create</button>
+            <button class="filter-button" type="button" data-category="gaming" aria-pressed="false">Play</button>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search laptops</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input id="laptop-search" type="search" placeholder="Find a laptop" autocomplete="off" />
+          </label>
+        </div>
+
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No laptops match that search. Try another name or category.</p>
+      </section>
+
+      <section class="closing-card" aria-labelledby="closing-title">
+        <div class="closing-spark" aria-hidden="true">✳</div>
+        <p class="eyebrow">A small note from us</p>
+        <h2 id="closing-title">The best laptop is<br />the one that <em>gets you.</em></h2>
+        <a href="#catalog" class="text-link">Let’s find yours <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <a class="wordmark" href="#top" aria-label="Form home">form<span>.</span></a>
+      <p>Good tools. Better days.</p>
+      <span>© 2025 Form Computer Co.</span>
+    </footer>
+  </body>
+</html>
