@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "type": "api",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install dependencies",
+      "check": "test -x node_modules/.bin/next",
+      "run": "npm ci"
+    },
+    {
+      "name": "Create preview environment",
+      "check": "test -f .env.local && grep -q '^BETTER_AUTH_SECRET=.' .env.local && grep -q '^BETTER_AUTH_URL=https://4173-.' .env.local",
+      "run": "printf 'BETTER_AUTH_SECRET=%s\\nBETTER_AUTH_URL=https://4173-%s\\nDATABASE_PATH=.data/workwire.sqlite\\n' \"$(openssl rand -base64 36 | tr -d '\\n')\" \"$REVOLTE_PREVIEW_DOMAIN\" > .env.local"
+    }
+  ],
+  "build": [
+    {
+      "name": "Initialize preview SQLite database and build API",
+      "run": "if [ ! -f .data/workwire.sqlite ]; then npm run db:migrate; fi; PREVIEW_BUILD=1 npm run build"
+    }
+  ],
+  "start": "PREVIEW_BUILD=1 npm run start -- --port \"$PORT\""
+}

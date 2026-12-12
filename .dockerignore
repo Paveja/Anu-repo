@@ -1,0 +1,14 @@
+node_modules
+.next
+.next-preview
+.git
+.data
+coverage
+tests
+.skills
+.revolte
+**/.env
+**/.env.*
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
