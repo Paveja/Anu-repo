@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A quiet little timer to help you focus, rest, and begin again."
+    />
+    <meta name="theme-color" content="#f4f2ed" />
+    <title>Tiny Focus — make room for one thing</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Tiny Focus home">
+          <span class="wordmark-mark" aria-hidden="true">✳</span>
+          <span>tiny focus</span>
+        </a>
+        <span class="topbar-note">A little space for your attention</span>
+      </header>
+
+      <section class="focus-card" aria-labelledby="page-title">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span> YOUR MOMENT, YOUR PACE
+        </div>
+        <h1 id="page-title">Make room for<br /><em>one thing.</em></h1>
+        <p class="intro">Choose a session. Let everything else wait.</p>
+
+        <div
+          class="mode-picker"
+          role="group"
+          aria-label="Choose a timer session"
+        >
+          <button
+            class="mode-button is-selected"
+            type="button"
+            data-mode="focus"
+            aria-pressed="true"
+          >
+            <span class="mode-name">Focus</span>
+            <span class="mode-duration">25 min</span>
+          </button>
+          <button
+            class="mode-button"
+            type="button"
+            data-mode="short"
+            aria-pressed="false"
+          >
+            <span class="mode-name">Short break</span>
+            <span class="mode-duration">5 min</span>
+          </button>
+          <button
+            class="mode-button"
+            type="button"
+            data-mode="long"
+            aria-pressed="false"
+          >
+            <span class="mode-name">Long break</span>
+            <span class="mode-duration">15 min</span>
+          </button>
+        </div>
+
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 128 128" aria-hidden="true">
+            <circle class="ring-track" cx="64" cy="64" r="54" />
+            <circle class="ring-progress" cx="64" cy="64" r="54" />
+          </svg>
+          <div class="timer-face">
+            <span id="timer" class="timer-value" role="timer" aria-live="off"
+              >25:00</span
+            >
+            <span id="timer-caption" class="timer-caption">TIME TO FOCUS</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="start-pause" class="primary-button" type="button">
+            <span class="button-icon" aria-hidden="true">▶</span>
+            <span>Start focusing</span>
+          </button>
+          <button
+            id="reset"
+            class="reset-button"
+            type="button"
+            aria-label="Reset timer"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4.25 7.25A6.25 6.25 0 1 1 4 11M4.25 3.75v3.5h3.5" />
+            </svg>
+          </button>
+        </div>
+        <p id="announcement" class="announcement" aria-live="polite"></p>
+      </section>
+
+      <footer class="footer-note">
+        <span class="footer-rule"></span>
+        <p>Small steps count. Take one, then take a breath.</p>
+        <span class="footer-rule"></span>
+      </footer>
+    </main>
+  </body>
+</html>
