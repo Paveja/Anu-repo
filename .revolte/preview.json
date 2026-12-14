@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "start": "node server/index.js",
+  "port": 4173,
+  "install": [
+    {
+      "name": "install dependencies",
+      "check": "test -d node_modules/express",
+      "run": "npm ci"
+    }
+  ],
+  "build": [
+    {
+      "name": "build frontend",
+      "run": "npm run build"
+    }
+  ]
+}
