@@ -1,15 +1,15 @@
-# Apple — Make room for wonder
+# Apple — Stories and ideas
 
-An unofficial, static React landing-page concept with a cinematic product-launch feel. It has no backend, external image or font dependencies, or runtime data services.
+An unofficial static React concept with a cinematic, editorial feel. It includes a Blogs index as the default landing destination and preserves the original iPhone product story page at its own route. All editorial cards and artwork are static; there is no backend, CMS, or runtime content service.
 
-## Experience
+## Routes
 
-- A dark, cool silver-and-blue hero featuring an original iPhone-style illustration drawn in CSS.
-- Editorial story panels with CSS-rendered camera and orbital artwork.
-- A three-option finish selector: Desert Titanium, Natural Titanium, and Black Titanium. Selecting a finish changes the device styling, selected-button state, and live finish label.
-- Responsive layouts, keyboard-operable native buttons and links, visible focus states, and reduced-motion support.
+- `/` automatically redirects to `/blogs` (replacing the root history entry).
+- `/blogs` displays the Stories index with three sample editorial cards.
+- `/home` displays the original iPhone product page, including its interactive titanium-finish selector.
+- Unknown client-side paths also redirect to `/blogs`.
 
-The page is an independent concept, not an official Apple website or product announcement. It does not use Apple logos or product photography.
+The blog cards are sample concept content and are not official Apple articles. They do not link to individual article pages because those routes are not part of this project.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Vite starts the development server and prints its local URL in the terminal.
+Vite starts the development server and prints its local URL in the terminal. The client router serves the same React app for direct visits to `/blogs` and `/home`.
 
 ## Build and preview
 
@@ -45,7 +45,7 @@ npm run format
 npm audit --audit-level=moderate
 ```
 
-- `npm test` runs the Vitest suite once in jsdom. The finish-selector test checks that clicking an option updates its pressed state, visible label, and device finish class.
+- `npm test` runs the Vitest suite once in jsdom. It covers the root redirect to `/blogs`, direct access to the Blogs page, the preserved `/home` product page, and its finish selector.
 - `npm run lint` runs ESLint.
 - `npm run format` checks the project's app and configuration files with Prettier.
 - `npm run format:write` formats that same explicit file list; it does not process workspace-managed `.skills` files.
@@ -54,10 +54,13 @@ npm audit --audit-level=moderate
 ## Project structure
 
 - `index.html` — document metadata and React mount point.
-- `src/App.tsx` — page sections, navigation, CSS product illustration markup, and finish-selector state.
-- `src/App.css` — cinematic visual treatment, product and story artwork, responsive layouts, transitions, and reduced-motion rules.
+- `src/App.tsx` — BrowserRouter routes and the root redirect.
+- `src/BlogsPage.tsx` — static editorial index and navigation to the product page.
+- `src/BlogPage.css` — responsive Blogs page layout and CSS artwork.
+- `src/ProductPage.tsx` — original iPhone product page and finish selector.
+- `src/App.css` — shared/product visual styling, responsive behavior, and reduced-motion rules.
 - `src/index.css` — global page defaults and typography.
-- `src/App.test.tsx` — finish-selector interaction test.
+- `src/App.test.tsx` — route, redirect, and finish-selector tests.
 - `vite.config.ts` — React/Vitest configuration and the restricted live-preview hostname allowlist.
 - `.revolte/preview.json` — live-preview install, build, and start commands.
 
