@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Northstar workspace operations dashboard" />
+    <title>Northstar — Workspace overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand"><span class="brand-mark"><span></span><span></span><span></span></span><span>northstar</span></div>
+        <div class="workspace-switcher"><span class="workspace-avatar">A</span><span class="workspace-copy"><strong>Acme Inc.</strong><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
+        <nav class="main-nav">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-item" href="#services"><span class="nav-icon">◒</span>Services<span class="nav-count">3</span></a>
+          <a class="nav-item" href="#activity"><span class="nav-icon">↗</span>Activity</a>
+          <a class="nav-item" href="#team"><span class="nav-icon">♧</span>Team</a>
+          <p class="nav-label">Manage</p>
+          <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span>Settings</a>
+          <a class="nav-item" href="#docs"><span class="nav-icon">▤</span>Documentation<span class="external">↗</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">?</span><div><strong>Need a hand?</strong><small>Visit our support center</small></div><span class="help-arrow">↗</span></div><div class="user-row"><span class="user-avatar">AM</span><span class="workspace-copy"><strong>Alex Morgan</strong><small>alex@acme.co</small></span><span class="more">•••</span></div></div>
+      </aside>
+      <main class="main-content" id="overview">
+        <header class="topbar"><button class="mobile-menu" aria-label="Open navigation">☰</button><div class="breadcrumbs"><span>Workspace</span><span>/</span><strong>Overview</strong></div><div class="top-actions"><button class="icon-button" aria-label="Search">⌕</button><button class="icon-button notification" aria-label="Notifications"><span>♢</span><i></i></button><button class="top-avatar" aria-label="Open account menu">AM</button></div></header>
+        <div class="content-wrap">
+          <div id="loading" class="state-panel" aria-live="polite"><span class="spinner"></span><span>Loading workspace data…</span></div>
+          <div id="error" class="state-panel error-state" hidden aria-live="assertive"><strong>We couldn’t load your workspace.</strong><button id="retry">Try again</button></div>
+          <div id="dashboard" hidden>
+            <section class="hero-row"><div><p class="eyebrow">Thursday, October 24, 2024</p><h1 id="greeting">Good morning, Alex <span>✦</span></h1><p id="summary" class="hero-copy"></p></div><button id="refresh" class="button button-primary"><span>↻</span> Refresh data</button></section>
+            <section id="metrics" class="metric-grid" aria-label="Workspace metrics"></section>
+            <section class="section-head"><div><p class="eyebrow">Your infrastructure</p><h2>Service health</h2></div><a href="#services" class="text-link">View all services <span>→</span></a></section>
+            <section id="services" class="service-grid" aria-label="Service health"></section>
+            <section class="bottom-grid">
+              <div class="panel activity-panel" id="activity"><div class="panel-heading"><div><p class="eyebrow">The latest</p><h2>Recent activity</h2></div><a href="#activity" class="text-link">View all <span>→</span></a></div><div id="activity-list"></div></div>
+              <div class="panel usage-panel"><div class="panel-heading"><div><p class="eyebrow">This month</p><h2>Resource usage</h2></div><span class="usage-icon">◌</span></div><div class="usage-total"><strong id="usage-value">72%</strong><span>of your plan used</span></div><div class="progress"><span id="usage-bar"></span></div><div class="usage-meta"><span>Storage</span><strong id="usage-label"></strong></div><div class="plan-note"><span class="spark">✦</span><span>Upgrade your plan to get more room for your growing team.</span><a href="#settings">Upgrade</a></div></div>
+            </section>
+            <p class="updated" id="updated"></p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">Workspace data refreshed</div>
+  </body>
+</html>

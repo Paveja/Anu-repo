@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "start": "node dist/server.js",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install dependencies",
+      "check": "test -d node_modules",
+      "run": "npm install"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build static assets",
+      "run": "npm run build"
+    }
+  ]
+}
