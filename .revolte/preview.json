@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "start": "cd mango-experience && npm run preview -- --port $PORT",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install Mango app dependencies",
+      "check": "test -d mango-experience/node_modules",
+      "run": "cd mango-experience && npm ci"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build Mango app",
+      "run": "cd mango-experience && npm run build"
+    }
+  ]
+}
