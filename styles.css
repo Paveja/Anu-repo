@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #20231f;
+  --muted: #969890;
+  --paper: #f4f3ef;
+  --card: #fffefa;
+  --line: #eeede7;
+  --green: #426b52;
+  --green-soft: #e8eee7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper); color: var(--ink); }
+button { font: inherit; }
+.shell { width: min(100% - 40px, 1040px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
+.topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8e7e1; }
+.brand { color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 700; letter-spacing: -1px; display: flex; align-items: center; gap: 8px; }
+.brand-mark { width: 27px; height: 27px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 9px; font-family: Georgia, serif; font-size: 20px; font-style: italic; }
+.brand-dot { color: var(--green); margin-left: -8px; }
+.topbar-note { color: #85877f; font-size: 13px; }
+.calculator { width: min(100%, 400px); margin: auto; padding: 30px; background: var(--card); border: 1px solid #edede7; border-radius: 22px; box-shadow: 0 20px 60px #343b2d0b, 0 2px 8px #343b2d08; }
+.calculator-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; }
+.eyebrow { margin: 0 0 7px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: -.7px; font-weight: 600; }
+.status-dot { width: 8px; height: 8px; margin-right: 3px; border-radius: 50%; background: #88a98b; box-shadow: 0 0 0 4px #edf3ed; }
+.display { min-height: 116px; padding: 20px 18px 16px; margin-bottom: 15px; border-radius: 13px; background: #f5f6f1; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; overflow: hidden; }
+.expression { width: 100%; min-height: 19px; text-align: right; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result { display: block; max-width: 100%; color: var(--ink); font-family: 'DM Mono', monospace; font-size: clamp(34px, 9vw, 43px); line-height: 1.15; letter-spacing: -2px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.key { height: 57px; border: 1px solid transparent; border-radius: 12px; background: #f6f5f1; color: var(--ink); cursor: pointer; font-size: 19px; font-weight: 500; transition: transform .12s ease, background .12s ease, border-color .12s ease; }
+.key:hover { background: #eeede7; transform: translateY(-1px); }
+.key:active { transform: scale(.96); }
+.key:focus-visible { outline: 3px solid #9bb6a0; outline-offset: 2px; }
+.key-utility { color: #687068; background: #eeefe9; font-size: 15px; }
+.key-operator { color: var(--green); background: var(--green-soft); font-size: 22px; }
+.key-operator:hover { background: #dce8dc; }
+.key-zero { grid-column: span 2; text-align: left; padding-left: 24px; }
+.key-equals { color: white; background: var(--green); font-size: 23px; box-shadow: 0 4px 10px #426b5228; }
+.key-equals:hover { background: #355b44; }
+.keyboard-hint { margin: 17px 0 0; text-align: center; color: #9a9b94; font-size: 11px; }
+kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 3px; border: 1px solid #dcddd6; border-radius: 4px; color: #73766e; background: #fff; font: 10px 'DM Sans', sans-serif; }
+footer { padding: 23px 0 27px; text-align: center; color: #969890; font-size: 11px; }
+footer span { padding: 0 8px; color: #a8b5a4; }
+@media (max-width: 480px) { .shell { width: min(100% - 32px, 400px); } .topbar { height: 68px; } .topbar-note { font-size: 11px; } .calculator { padding: 24px 20px; border-radius: 19px; } .keypad { gap: 8px; } .key { height: 56px; border-radius: 11px; } footer { padding-bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
