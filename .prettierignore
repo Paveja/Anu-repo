@@ -1,0 +1,4 @@
+.skills/
+dist/
+.preview-dist/
+package-lock.json
