@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "port": 4173,
+  "start": "npm start -- .preview-dist",
+  "build": [
+    { "name": "Build webpage", "run": "npm run build -- .preview-dist" }
+  ]
+}
