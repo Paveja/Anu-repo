@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A quiet space for focused work." />
+    <title>Stillpoint — Focus timer</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="shell masthead">
+      <div class="wordmark">
+        <span class="mark" aria-hidden="true">✳</span> Stillpoint
+      </div>
+      <label class="theme-label"
+        >Theme
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <p class="eyebrow">YOUR FOCUS SPACE</p>
+        <h1>Make time for<br /><em>what matters.</em></h1>
+        <p>Pick one thing, set the timer, and give it your full attention.</p>
+      </div>
+      <noscript
+        ><p>Enable JavaScript to use the timer and task list.</p></noscript
+      >
+      <div class="workspace">
+        <section class="panel timer-panel" aria-labelledby="timer-heading">
+          <div class="section-heading">
+            <p class="eyebrow">01 / TIMER</p>
+            <h2 id="timer-heading">Focus session</h2>
+          </div>
+          <div class="modes" role="group" aria-label="Timer mode">
+            <button type="button" data-mode="focus" aria-pressed="true">
+              Focus
+            </button>
+            <button type="button" data-mode="break" aria-pressed="false">
+              Break
+            </button>
+          </div>
+          <div class="clock">
+            <div id="time" role="timer">25:00</div>
+            <p id="timer-status" class="eyebrow" role="status">
+              Ready when you are
+            </p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="toggle" type="button">
+              Start focus
+            </button>
+            <button class="secondary" id="reset" type="button">Reset</button>
+          </div>
+        </section>
+        <section class="panel task-panel" aria-labelledby="task-heading">
+          <div class="section-heading">
+            <p class="eyebrow">02 / TASKS</p>
+            <h2 id="task-heading">On your list</h2>
+          </div>
+          <form id="task-form">
+            <label for="task-input">New task</label>
+            <div class="task-entry">
+              <input
+                id="task-input"
+                maxlength="120"
+                placeholder="What will you work on?"
+                required
+              />
+              <button class="secondary" type="submit">Add</button>
+            </div>
+          </form>
+          <p id="task-error" role="status" hidden></p>
+          <p id="storage-warning" role="status" hidden>
+            Browser storage is unavailable. Changes may not be saved after you
+            leave.
+          </p>
+          <ul id="tasks"></ul>
+          <div id="empty" class="empty">
+            <span class="empty-icon" aria-hidden="true">✓</span>
+            <p><strong>No tasks yet</strong></p>
+            <p>Add something you’d like to get done.</p>
+          </div>
+        </section>
+      </div>
+      <footer><span>STILLPOINT</span><span>One thing at a time.</span></footer>
+    </main>
+  </body>
+</html>
